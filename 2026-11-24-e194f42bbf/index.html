@@ -201,5 +201,88 @@
 </script>
   <footer>Questions or want to book a viewing?<br><b>AG.Jinjin</b><br>📞 +66 841639896<br>LINE: jadasjinz<br>WhatsApp: +66841639896</footer>
 </div>
+<script>
+(function () {
+  var T = {"inbox":"https://script.google.com/macros/s/AKfycbx-1CgoUNb-x9kceVBMl0k2OIKmaf5kGs93RK8lS2ZwML4jqj6hJQh8Qxu3jiPB_3wZ4Q/exec","slug":"2026-11-24-e194f42bbf","ids":["l_1787274959878_ssnaqn"],"t":"1 Bedroom Condo"};
+  try {
+    if (/[?&]by=agent\b/.test(location.search)) localStorage.setItem('mtb-agent', '1');
+    if (localStorage.getItem('mtb-agent') === '1') return;
+  } catch (e) {}
+  if (navigator.webdriver && !/[?&]track=1\b/.test(location.search)) return;
+  function rid() {
+    if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+    return Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 12);
+  }
+  var visitor = '', first = false;
+  try {
+    visitor = localStorage.getItem('mtb-visitor') || '';
+    if (!visitor) { visitor = rid(); localStorage.setItem('mtb-visitor', visitor); }
+    first = !localStorage.getItem('mtb-seen-' + T.slug);
+    localStorage.setItem('mtb-seen-' + T.slug, '1');
+  } catch (e) { visitor = visitor || rid(); first = true; }
+  var vid = rid(), n = 0, start = Date.now(), active = 0, last = Date.now(), dirty = true;
+  var stats = {}, seen = {};
+  T.ids.forEach(function (id) { stats[id] = [0, 0, 0, 0, 0]; seen[id] = {}; });
+  var cards = Array.prototype.slice.call(document.querySelectorAll('article.card'));
+  var ratio = cards.map(function () { return 0; });
+  function bump(i, k) { var id = T.ids[i]; if (id) { stats[id][k]++; dirty = true; } }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        var i = cards.indexOf(e.target);
+        if (i >= 0) ratio[i] = e.isIntersecting ? e.intersectionRect.height / Math.max(1, window.innerHeight) : 0;
+      });
+    }, { threshold: [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1] });
+    cards.forEach(function (c) { io.observe(c); });
+  }
+  function tick() {
+    var now = Date.now(), dt = Math.min(now - last, 5000);
+    last = now;
+    if (document.hidden) return;
+    active += dt;
+    var best = -1, top = 0.35;
+    ratio.forEach(function (r, i) { if (r > top) { top = r; best = i; } });
+    if (best >= 0 && T.ids[best]) { stats[T.ids[best]][0] += dt; dirty = true; }
+  }
+  setInterval(tick, 1000);
+  cards.forEach(function (c, i) {
+    c.addEventListener('click', function (e) {
+      bump(i, 1);
+      var a = e.target.closest && e.target.closest('a');
+      if (a && a.closest('.ask')) bump(i, 3);
+      if (a && a.classList.contains('bookbtn')) bump(i, 4);
+    });
+    var g = c.querySelector('.gallery');
+    if (g) {
+      var mark = function () {
+        var k = Math.round(g.scrollLeft / Math.max(1, g.clientWidth));
+        var id = T.ids[i];
+        if (id && k > 0 && !seen[id][k]) { seen[id][k] = 1; stats[id][2]++; dirty = true; }
+      };
+      g.addEventListener('scroll', function () { clearTimeout(g._t); g._t = setTimeout(mark, 150); }, { passive: true });
+    }
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.compare tbody tr'), function (tr, i) {
+    tr.addEventListener('click', function () { bump(i, 1); });
+  });
+  function send() {
+    tick();
+    if (!dirty || n >= 120) return;
+    dirty = false;
+    n++;
+    var l = {};
+    T.ids.forEach(function (id) { var s = stats[id]; if (s[0] >= 1000 || s[1] || s[2] || s[3] || s[4]) l[id] = [Math.round(s[0]), s[1], s[2], s[3], s[4]]; });
+    var body = JSON.stringify({ type: 'view', vid: vid, n: n, slug: T.slug, visitor: visitor, first: first && n === 1, start: start, ms: Math.round(active), dev: /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) ? 'phone' : 'desktop', l: l, t: T.t, page: location.origin + location.pathname });
+    try {
+      if (navigator.sendBeacon && navigator.sendBeacon(T.inbox, body)) return;
+    } catch (e) {}
+    try { fetch(T.inbox, { method: 'POST', body: body, keepalive: true, mode: 'no-cors' }); } catch (e) {}
+  }
+  send();
+  setInterval(function () { if (!document.hidden) send(); }, 20000);
+  document.addEventListener('visibilitychange', function () { if (document.hidden) send(); else last = Date.now(); });
+  window.addEventListener('pagehide', send);
+})();
+</script>
 </body>
 </html>
