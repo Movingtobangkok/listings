@@ -73,6 +73,13 @@
   .berr { color:#B42318; font-size:14px; font-weight:600; margin-bottom:8px; }
   .bs { border-radius:12px; padding:12px 14px; margin-bottom:12px; font-size:14px; }
   .bs.wait { background:#FFF4D6; color:#5C4300; } .bs.ok { background:var(--brand-soft); } .bs.no { background:#FDECEA; color:#7A1C14; }
+  .brm { display:flex; gap:10px; align-items:center; margin-top:10px; padding:6px; border-radius:10px; background:rgba(255,255,255,.75); color:inherit; text-decoration:none; }
+  .brm img, .brm .nop { width:64px; height:48px; border-radius:7px; object-fit:cover; flex:none; background:#e8e4d8; }
+  .brm span { min-width:0; display:flex; flex-direction:column; line-height:1.3; }
+  .brm b { font-size:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .brm small { font-size:12px; opacity:.75; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .brm em { font-style:normal; font-size:12px; font-weight:600; text-decoration:underline; }
+  .bs.no .brm img { filter:grayscale(.6); }
   @media (prefers-color-scheme: dark) { .bs.wait { background:#3A3014; color:#F5E3A8; } .bs.no { background:#3D1D1A; color:#F6C9C3; } }
   footer { margin-top:28px; padding:16px; border-radius:16px; background:var(--card); border:1px solid var(--line); font-size:14px; color:var(--muted); }
   footer b { color:var(--ink); }
@@ -204,7 +211,7 @@
   </div>
 </article>
   <article class="card" id="p7">
-  <div class="gallery" data-count="9"><img src="img/7-1.jpg" alt="Aspire Onnut Station photo 1" loading="lazy"><img src="img/7-2.jpg" alt="Aspire Onnut Station photo 2" loading="lazy"><img src="img/7-3.jpg" alt="Aspire Onnut Station photo 3" loading="lazy"><img src="img/7-4.jpg" alt="Aspire Onnut Station photo 4" loading="lazy"><img src="img/7-5.jpg" alt="Aspire Onnut Station photo 5" loading="lazy"><img src="img/7-6.jpg" alt="Aspire Onnut Station photo 6" loading="lazy"><img src="img/7-7.jpg" alt="Aspire Onnut Station photo 7" loading="lazy"><img src="img/7-8.jpg" alt="Aspire Onnut Station photo 8" loading="lazy"><img src="img/7-9.jpg" alt="Aspire Onnut Station photo 9" loading="lazy"></div><div class="count">9 photos · swipe →</div>
+  <div class="gallery" data-count="12"><img src="img/7-1.jpg" alt="Aspire Onnut Station photo 1" loading="lazy"><img src="img/7-2.jpg" alt="Aspire Onnut Station photo 2" loading="lazy"><img src="img/7-3.jpg" alt="Aspire Onnut Station photo 3" loading="lazy"><img src="img/7-4.jpg" alt="Aspire Onnut Station photo 4" loading="lazy"><img src="img/7-5.jpg" alt="Aspire Onnut Station photo 5" loading="lazy"><img src="img/7-6.jpg" alt="Aspire Onnut Station photo 6" loading="lazy"><img src="img/7-7.jpg" alt="Aspire Onnut Station photo 7" loading="lazy"><img src="img/7-8.jpg" alt="Aspire Onnut Station photo 8" loading="lazy"><img src="img/7-9.jpg" alt="Aspire Onnut Station photo 9" loading="lazy"><img src="img/7-10.jpg" alt="Aspire Onnut Station photo 10" loading="lazy"><img src="img/7-11.jpg" alt="Aspire Onnut Station photo 11" loading="lazy"><img src="img/7-12.jpg" alt="Aspire Onnut Station photo 12" loading="lazy"></div><div class="count">12 photos · swipe →</div>
   <div class="body">
     <div class="ref">Ref MB-0287 · Available now</div>
     <h2><span class="num">7</span>Aspire Onnut Station</h2>
@@ -251,7 +258,7 @@
   </section>
 <script>
 (function () {
-  var B = {"inbox":"https://script.google.com/macros/s/AKfycbx-1CgoUNb-x9kceVBMl0k2OIKmaf5kGs93RK8lS2ZwML4jqj6hJQh8Qxu3jiPB_3wZ4Q/exec","slug":"2026-11-20-993b647f46","listings":["MB-0107","MB-0174","MB-0253","MB-0267","MB-0275","MB-0278","MB-0287","MB-0298"]};
+  var B = {"inbox":"https://script.google.com/macros/s/AKfycbx-1CgoUNb-x9kceVBMl0k2OIKmaf5kGs93RK8lS2ZwML4jqj6hJQh8Qxu3jiPB_3wZ4Q/exec","slug":"2026-11-20-993b647f46","listings":["MB-0107","MB-0174","MB-0253","MB-0267","MB-0275","MB-0278","MB-0287","MB-0298"],"rooms":[{"t":"The Room 79","loc":"Soi Sukhumvit 79","p":"img/1-1.jpg"},{"t":"Siamese Exclusive 48","loc":"Phra Khanong, Bangkok","p":"img/2-1.jpg"},{"t":"The Sky Sukhumvit","loc":"สุขุมวิท–บางนา, ใกล้ BTS อุดมสุข","p":"img/3-1.jpg"},{"t":"Ideo Sukhumvit 93","loc":"ติด BTS บางจาก","p":"img/4-1.jpg"},{"t":"Bangkok Feliz Sukhumvit 69-2","loc":"Phra Khanong Nuea, Bangkok","p":"img/5-1.jpg"},{"t":"Baan Sukhumvit 36","loc":"สุขุมวิท 36","p":"img/6-1.jpg"},{"t":"Aspire Onnut Station","loc":"Aspire Onnut Station, 1 ห้องนอน 1 ห้องน้ำ, ชั้น 6, 200M from BTS Onnut Station","p":"img/7-1.jpg"},{"t":"IDEO Verve","loc":"BTS On Nut","p":"img/8-1.jpg"}]};
   var KEY = 'mtb-viewing-' + B.slug;
   var form = document.getElementById('bform');
   var statusBox = document.getElementById('bstatus');
@@ -268,15 +275,30 @@
     return x.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' }) + ', ' + (h % 12 || 12) + ':' + m + (h < 12 ? ' AM' : ' PM');
   }
   function esc(s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+  function rooms(codes) {
+    return (codes || []).map(function (c) {
+      var i = B.listings.indexOf(c);
+      if (i < 0) return '';
+      var r = B.rooms[i];
+      return '<a class="brm" href="#p' + (i + 1) + '">' +
+        (r.p ? '<img src="' + esc(r.p) + '" alt="">' : '<span class="nop"></span>') +
+        '<span><b>' + esc(r.t) + '</b><small>' + esc(r.loc ? r.loc + ' · ' : '') + 'Ref ' + esc(c) + '</small><em>See photos &amp; details ›</em></span></a>';
+    }).join('');
+  }
   function render(answers) {
     var list = load();
     if (!list.length) { statusBox.innerHTML = ''; form.hidden = false; another.hidden = true; return; }
-    statusBox.innerHTML = list.map(function (r) {
+    statusBox.innerHTML = list.slice().sort(function (x, y) { return (x.date + x.time).localeCompare(y.date + y.time); }).map(function (r) {
       var a = answers[r.rid];
-      if (a && a.state === 'confirmed') return '<div class="bs ok">✅ <b>Viewing confirmed</b><br>' + esc(when(a.date, a.time)) + '</div>';
-      if (a && a.state === 'changed') return '<div class="bs ok">📅 <b>Viewing booked for ' + esc(when(a.date, a.time)) + '</b><br>Your agent changed it from ' + esc(when(r.date, r.time)) + '. Message them if that time doesn\'t suit you.</div>';
-      if (a && a.state === 'declined') return '<div class="bs no">Your agent can\'t make ' + esc(when(r.date, r.time)) + ' and will contact you about another time.</div>';
-      return '<div class="bs wait">⏳ <b>Request sent:</b> ' + esc(when(r.date, r.time)) + '<br>Waiting for your agent to confirm.</div>';
+      var codes = (a && a.codes) || r.l || [];
+      var head;
+      var cls = 'ok';
+      if (a && a.state === 'confirmed') head = '✅ <b>Viewing confirmed</b><br>' + esc(when(a.date, a.time));
+      else if (a && a.state === 'changed') head = '📅 <b>Viewing booked for ' + esc(when(a.date, a.time)) + '</b><br>Your agent changed it from ' + esc(when(r.date, r.time)) + '. Message them if that time doesn\'t suit you.';
+      else if (a && a.state === 'cancelled') { cls = 'no'; head = '❌ <b>Viewing cancelled</b> — ' + esc(when(a.date || r.date, a.time || r.time)) + '<br>This viewing won\'t go ahead. Message your agent if you\'d like another time.'; }
+      else if (a && a.state === 'declined') { cls = 'no'; head = 'Your agent can\'t make ' + esc(when(r.date, r.time)) + ' and will contact you about another time.'; }
+      else { cls = 'wait'; head = '⏳ <b>Request sent:</b> ' + esc(when(r.date, r.time)) + '<br>Waiting for your agent to confirm.'; }
+      return '<div class="bs ' + cls + '">' + head + rooms(codes) + '</div>';
     }).join('');
   }
   function check() {
@@ -318,7 +340,7 @@
       .then(function (r) { return r.json(); })
       .then(function (j) {
         if (!j.ok) throw new Error('rejected');
-        var list = load(); list.unshift({ rid: req.rid, date: f.date, time: f.time }); save(list);
+        var list = load(); list.unshift({ rid: req.rid, date: f.date, time: f.time, l: chosen }); save(list);
         form.reset(); form.date.min = today;
         form.hidden = true; another.hidden = false;
         render({});
