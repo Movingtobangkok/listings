@@ -73,6 +73,13 @@
   .berr { color:#B42318; font-size:14px; font-weight:600; margin-bottom:8px; }
   .bs { border-radius:12px; padding:12px 14px; margin-bottom:12px; font-size:14px; }
   .bs.wait { background:#FFF4D6; color:#5C4300; } .bs.ok { background:var(--brand-soft); } .bs.no { background:#FDECEA; color:#7A1C14; }
+  .brm { display:flex; gap:10px; align-items:center; margin-top:10px; padding:6px; border-radius:10px; background:rgba(255,255,255,.75); color:inherit; text-decoration:none; }
+  .brm img, .brm .nop { width:64px; height:48px; border-radius:7px; object-fit:cover; flex:none; background:#e8e4d8; }
+  .brm span { min-width:0; display:flex; flex-direction:column; line-height:1.3; }
+  .brm b { font-size:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .brm small { font-size:12px; opacity:.75; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .brm em { font-style:normal; font-size:12px; font-weight:600; text-decoration:underline; }
+  .bs.no .brm img { filter:grayscale(.6); }
   @media (prefers-color-scheme: dark) { .bs.wait { background:#3A3014; color:#F5E3A8; } .bs.no { background:#3D1D1A; color:#F6C9C3; } }
   footer { margin-top:28px; padding:16px; border-radius:16px; background:var(--card); border:1px solid var(--line); font-size:14px; color:var(--muted); }
   footer b { color:var(--ink); }
@@ -472,7 +479,7 @@
   </section>
 <script>
 (function () {
-  var B = {"inbox":"https://script.google.com/macros/s/AKfycbx-1CgoUNb-x9kceVBMl0k2OIKmaf5kGs93RK8lS2ZwML4jqj6hJQh8Qxu3jiPB_3wZ4Q/exec","slug":"2026-12-02-5084021fb6","listings":["MB-0219","MB-0275","MB-0307","MB-0312","MB-0332","MB-0359","MB-0396","MB-0398","MB-0410","MB-0411","MB-0412","MB-0433","MB-0440","MB-0450","MB-0451","MB-0454","MB-0456","MB-0457","MB-0458","MB-0459","MB-0460"]};
+  var B = {"inbox":"https://script.google.com/macros/s/AKfycbx-1CgoUNb-x9kceVBMl0k2OIKmaf5kGs93RK8lS2ZwML4jqj6hJQh8Qxu3jiPB_3wZ4Q/exec","slug":"2026-12-02-5084021fb6","listings":["MB-0219","MB-0275","MB-0307","MB-0312","MB-0332","MB-0359","MB-0396","MB-0398","MB-0410","MB-0411","MB-0412","MB-0433","MB-0440","MB-0450","MB-0451","MB-0454","MB-0456","MB-0457","MB-0458","MB-0459","MB-0460"],"rooms":[{"t":"The Address Sukhumvit 42","loc":"Phra Khanong, Bangkok","p":"img/1-1.jpg"},{"t":"Bangkok Feliz Sukhumvit 69-2","loc":"Phra Khanong Nuea, Bangkok","p":"img/2-1.jpg"},{"t":"Siri at Sukhumvit 38","loc":"Sukhumvit 38, near BTS Thong Lor","p":"img/3-1.jpg"},{"t":"C Ekkamai","loc":"สุขุมวิท 63, ใกล้ Donki Mall Thonglor และ @Ekkamai Mall, BTS เอกมัย","p":"img/4-1.jpg"},{"t":"Supalai Oriental Sukhumvit 39","loc":"Sukhumvit 39","p":"img/5-1.jpg"},{"t":"Waterford Park Thonglor 5","loc":"Thonglor","p":"img/6-1.jpg"},{"t":"DLV Thonglor 20 Condominium","loc":"Thonglor - Ekkamai","p":"img/7-1.jpg"},{"t":"The 49 Plus 2","loc":"Khlong Tan Nuea, Bangk","p":"img/8-1.jpg"},{"t":"Rhythm Sukhumvit 50","loc":"ใกล้ BTS อ่อนนุช","p":"img/9-1.jpg"},{"t":"Wind Sukhumvit23","loc":"Sukhumvit23, Bangkok CBD","p":"img/10-1.jpg"},{"t":"The Loft Eakmai","loc":"Eakmai, near BTS Ekkamai and Gateway Ekkamai","p":"img/11-1.jpg"},{"t":"The Reserve Sukhumvit 61","loc":"สุขุมวิท 61, คลองตันเหนือ, วัฒนา, กรุงเทพมหานคร, 10110 ประเทศไทย","p":"img/12-1.jpg"},{"t":"Noble state 39","loc":"BTS พร้อมพงษ์","p":"img/13-1.jpg"},{"t":"HIVE","loc":"สุขุมวิท 65, เอกมัย, ใกล้ BTS เอกมัย-พระโขนง","p":"img/14-1.jpg"},{"t":"Heritage Sukhumvit Soi 59","loc":"Sukhumvit Soi 59","p":"img/15-1.jpg"},{"t":"Rhythm Sukhumvit 44/1","loc":"Sukhumvit 44/1, ติด BTS พระโขนง","p":"img/16-1.jpg"},{"t":"Chapter Thonglor 25","loc":"ซอยทองหล่อ 25, แขวงคลองตัน, เขตวัฒนา, กรุงเทพฯ","p":"img/17-1.jpg"},{"t":"Tidy Deluxe Sukhumvit 34","loc":"Khlong Tan,","p":"img/18-1.jpg"},{"t":"Diamond Sukhumvit","loc":"Phra Khanong, Bang","p":"img/19-1.jpg"},{"t":"Rhythm Sukhumvit 36-38","loc":"Khlong Tan, B","p":"img/20-1.jpg"},{"t":"The Crest Sukhumvit 34","loc":"Khlong Tan, Bangkok","p":"img/21-1.jpg"}]};
   var KEY = 'mtb-viewing-' + B.slug;
   var form = document.getElementById('bform');
   var statusBox = document.getElementById('bstatus');
@@ -489,15 +496,30 @@
     return x.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' }) + ', ' + (h % 12 || 12) + ':' + m + (h < 12 ? ' AM' : ' PM');
   }
   function esc(s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+  function rooms(codes) {
+    return (codes || []).map(function (c) {
+      var i = B.listings.indexOf(c);
+      if (i < 0) return '';
+      var r = B.rooms[i];
+      return '<a class="brm" href="#p' + (i + 1) + '">' +
+        (r.p ? '<img src="' + esc(r.p) + '" alt="">' : '<span class="nop"></span>') +
+        '<span><b>' + esc(r.t) + '</b><small>' + esc(r.loc ? r.loc + ' · ' : '') + 'Ref ' + esc(c) + '</small><em>See photos &amp; details ›</em></span></a>';
+    }).join('');
+  }
   function render(answers) {
     var list = load();
     if (!list.length) { statusBox.innerHTML = ''; form.hidden = false; another.hidden = true; return; }
-    statusBox.innerHTML = list.map(function (r) {
+    statusBox.innerHTML = list.slice().sort(function (x, y) { return (x.date + x.time).localeCompare(y.date + y.time); }).map(function (r) {
       var a = answers[r.rid];
-      if (a && a.state === 'confirmed') return '<div class="bs ok">✅ <b>Viewing confirmed</b><br>' + esc(when(a.date, a.time)) + '</div>';
-      if (a && a.state === 'changed') return '<div class="bs ok">📅 <b>Viewing booked for ' + esc(when(a.date, a.time)) + '</b><br>Your agent changed it from ' + esc(when(r.date, r.time)) + '. Message them if that time doesn\'t suit you.</div>';
-      if (a && a.state === 'declined') return '<div class="bs no">Your agent can\'t make ' + esc(when(r.date, r.time)) + ' and will contact you about another time.</div>';
-      return '<div class="bs wait">⏳ <b>Request sent:</b> ' + esc(when(r.date, r.time)) + '<br>Waiting for your agent to confirm.</div>';
+      var codes = (a && a.codes) || r.l || [];
+      var head;
+      var cls = 'ok';
+      if (a && a.state === 'confirmed') head = '✅ <b>Viewing confirmed</b><br>' + esc(when(a.date, a.time));
+      else if (a && a.state === 'changed') head = '📅 <b>Viewing booked for ' + esc(when(a.date, a.time)) + '</b><br>Your agent changed it from ' + esc(when(r.date, r.time)) + '. Message them if that time doesn\'t suit you.';
+      else if (a && a.state === 'cancelled') { cls = 'no'; head = '❌ <b>Viewing cancelled</b> — ' + esc(when(a.date || r.date, a.time || r.time)) + '<br>This viewing won\'t go ahead. Message your agent if you\'d like another time.'; }
+      else if (a && a.state === 'declined') { cls = 'no'; head = 'Your agent can\'t make ' + esc(when(r.date, r.time)) + ' and will contact you about another time.'; }
+      else { cls = 'wait'; head = '⏳ <b>Request sent:</b> ' + esc(when(r.date, r.time)) + '<br>Waiting for your agent to confirm.'; }
+      return '<div class="bs ' + cls + '">' + head + rooms(codes) + '</div>';
     }).join('');
   }
   function check() {
@@ -539,7 +561,7 @@
       .then(function (r) { return r.json(); })
       .then(function (j) {
         if (!j.ok) throw new Error('rejected');
-        var list = load(); list.unshift({ rid: req.rid, date: f.date, time: f.time }); save(list);
+        var list = load(); list.unshift({ rid: req.rid, date: f.date, time: f.time, l: chosen }); save(list);
         form.reset(); form.date.min = today;
         form.hidden = true; another.hidden = false;
         render({});
