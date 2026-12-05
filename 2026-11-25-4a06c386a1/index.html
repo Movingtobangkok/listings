@@ -73,7 +73,26 @@
   .berr { color:#B42318; font-size:14px; font-weight:600; margin-bottom:8px; }
   .bs { border-radius:12px; padding:12px 14px; margin-bottom:12px; font-size:14px; }
   .bs.wait { background:#FFF4D6; color:#5C4300; } .bs.ok { background:var(--brand-soft); } .bs.no { background:#FDECEA; color:#7A1C14; }
+  .brm { display:flex; gap:10px; align-items:center; margin-top:10px; padding:6px; border-radius:10px; background:rgba(255,255,255,.75); color:inherit; text-decoration:none; }
+  .brm img, .brm .nop { width:64px; height:48px; border-radius:7px; object-fit:cover; flex:none; background:#e8e4d8; }
+  .brm span { min-width:0; display:flex; flex-direction:column; line-height:1.3; }
+  .brm b { font-size:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .brm small { font-size:12px; opacity:.75; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .brm em { font-style:normal; font-size:12px; font-weight:600; text-decoration:underline; }
+  .bs.no .brm img { filter:grayscale(.6); }
   @media (prefers-color-scheme: dark) { .bs.wait { background:#3A3014; color:#F5E3A8; } .bs.no { background:#3D1D1A; color:#F6C9C3; } }
+  .stn { color:var(--muted); font-size:13.5px; margin-top:2px; }
+  .tools { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:12px 16px 10px; margin-bottom:16px; }
+  .trow { display:flex; gap:10px; flex-wrap:wrap; }
+  .tools label { flex:1 1 140px; min-width:0; display:block; font-size:12px; font-weight:700; color:var(--muted); margin-bottom:8px; }
+  .tools select, .tools input:not([type=checkbox]) { display:block; width:100%; margin-top:3px; font:inherit; font-size:16px; color:var(--ink); background:var(--bg); border:1px solid var(--line); border-radius:10px; padding:8px 10px; }
+  .tools .chk { display:flex; align-items:center; gap:6px; font-size:14px; color:var(--ink); }
+  .fmore summary { cursor:pointer; font-size:14px; font-weight:700; color:var(--brand); padding:2px 0 8px; }
+  .fmore[open] summary { padding-bottom:10px; }
+  .fnote { font-size:13px; color:var(--muted); }
+  .fnote:empty { display:none; }
+  .fnote button { border:0; background:none; padding:0; color:var(--brand); font:inherit; font-weight:700; text-decoration:underline; cursor:pointer; }
+  .card[hidden], .compare tr[hidden] { display:none; }
   footer { margin-top:28px; padding:16px; border-radius:16px; background:var(--card); border:1px solid var(--line); font-size:14px; color:var(--muted); }
   footer b { color:var(--ink); }
 </style>
@@ -85,28 +104,55 @@
     <h1>Properties selected for you</h1>
     <div class="sub">2 properties · photos, prices and details</div>
   </header>
+  <section class="tools" id="tools">
+    <div class="trow">
+      <label>Sort by
+        <select id="fsort">
+          <option value="">Recommended</option>
+          <option value="plo">Price: low to high</option>
+          <option value="phi">Price: high to low</option>
+          <option value="bts">Nearest BTS</option><option value="rail">Nearest BTS / MRT</option>
+        </select>
+      </label>
+      
+    </div>
+    <details class="fmore">
+      <summary>Filter: budget, bedrooms, distance</summary>
+      <div class="trow">
+        <label>Min price<input id="fmin" inputmode="numeric" placeholder="Any, e.g. 20k" autocomplete="off"></label>
+        <label>Max price<input id="fmax" inputmode="numeric" placeholder="Any, e.g. 40k" autocomplete="off"></label>
+      </div>
+      <div class="trow">
+        <label>Bedrooms<select id="fbeds"><option value="">Any</option><option value="1">1 bedroom</option><option value="3">3 bedrooms</option></select></label>
+        <label>Walk to BTS / MRT<select id="fdist"><option value="">Any distance</option><option value="500">Within 500 m</option><option value="1000">Within 1 km</option><option value="2000">Within 2 km</option></select></label>
+      </div>
+      
+    </details>
+    <div class="fnote" id="fnote" aria-live="polite"></div>
+  </section>
   <section class="compare">
     <h2 class="ch">Compare at a glance</h2>
     <div class="tscroll"><table>
       <thead><tr><th>Property</th><th>Price (THB)</th><th>Details</th></tr></thead>
-      <tbody><tr onclick="location.hash='p1'">
+      <tbody><tr onclick="location.hash='p1'" data-i="0" data-rent="25000" data-beds="3">
       <td><a href="#p1"><span class="num">1</span>Time home</a><div class="tloc">Rama 9 Soi 64, Suan Luang, Bangkok</div></td>
       <td class="tp">25,000<small> /mo</small><br>Rental price not specified<small> buy</small></td>
       <td class="td">3 bed<br>3 bath</td>
-    </tr><tr onclick="location.hash='p2'">
-      <td><a href="#p2"><span class="num">2</span>Condo One Thonglor Station</a><div class="tloc">Sukhumvit 40, ทองหล่อ</div></td>
+    </tr><tr onclick="location.hash='p2'" data-i="1" data-rent="24000" data-beds="1" data-bts="339" data-rail="339">
+      <td><a href="#p2"><span class="num">2</span>Condo One Thonglor Station</a><div class="tloc">Sukhumvit 40, ทองหล่อ</div><div class="tloc">🚆 Thong Lo · 340 m</div></td>
       <td class="tp">24,000<small> /mo</small></td>
       <td class="td">1 bed<br>1 bath<br>50 sqm<br>Floor 5</td>
     </tr></tbody>
     </table></div>
     <div class="count">Tap a property to see its photos ↓</div>
   </section>
-  <article class="card" id="p1">
+  <article class="card" id="p1" data-i="0" data-rent="25000" data-beds="3">
   <div class="gallery" data-count="8"><img src="img/1-1.jpg" alt="Time home photo 1" loading="eager"><img src="img/1-2.jpg" alt="Time home photo 2" loading="lazy"><img src="img/1-3.jpg" alt="Time home photo 3" loading="lazy"><img src="img/1-4.jpg" alt="Time home photo 4" loading="lazy"><img src="img/1-5.jpg" alt="Time home photo 5" loading="lazy"><img src="img/1-6.jpg" alt="Time home photo 6" loading="lazy"><img src="img/1-7.jpg" alt="Time home photo 7" loading="lazy"><img src="img/1-8.jpg" alt="Time home photo 8" loading="lazy"></div><div class="count">8 photos · swipe →</div>
   <div class="body">
     <div class="ref">Ref MB-0341 · Available now</div>
     <h2><span class="num">1</span>Time home</h2>
     <div class="loc">📍 Rama 9 Soi 64, Suan Luang, Bangkok</div>
+    
     <div class="prices"><span class="price">25,000 <small>THB / month</small></span><span class="price">Rental price not specified <small>THB to buy</small></span></div>
     <div class="facts"><span>3 bed</span><span>3 bath</span><span>Townhouse</span></div>
     <div class="fac"><b>Facilities</b><ul><li>Garden</li></ul></div>
@@ -114,12 +160,13 @@
     <div class="ask"><a class="btn line" href="https://line.me/ti/p/~jadasjinz">LINE</a><a class="btn wa" href="https://wa.me/66841639896?text=Hi%20AG.Jinjin%2C%20I'm%20interested%20in%20Time%20home%20(MB-0341)">WhatsApp</a><a class="btn call" href="tel:66841639896">Call</a></div>
   </div>
 </article>
-  <article class="card" id="p2">
+  <article class="card" id="p2" data-i="1" data-rent="24000" data-beds="1" data-bts="339" data-rail="339">
   <div class="gallery" data-count="7"><img src="img/2-1.jpg" alt="Condo One Thonglor Station photo 1" loading="lazy"><img src="img/2-2.jpg" alt="Condo One Thonglor Station photo 2" loading="lazy"><img src="img/2-3.jpg" alt="Condo One Thonglor Station photo 3" loading="lazy"><img src="img/2-4.jpg" alt="Condo One Thonglor Station photo 4" loading="lazy"><img src="img/2-5.jpg" alt="Condo One Thonglor Station photo 5" loading="lazy"><img src="img/2-6.jpg" alt="Condo One Thonglor Station photo 6" loading="lazy"><img src="img/2-7.jpg" alt="Condo One Thonglor Station photo 7" loading="lazy"></div><div class="count">7 photos · swipe →</div>
   <div class="body">
     <div class="ref">Ref MB-0346 · Available now</div>
     <h2><span class="num">2</span>Condo One Thonglor Station</h2>
     <div class="loc">📍 Sukhumvit 40, ทองหล่อ</div>
+    <div class="stn">🚆 BTS Thong Lo · 340 m</div>
     <div class="prices"><span class="price">24,000 <small>THB / month</small></span></div>
     <div class="facts"><span>1 bed</span><span>1 bath</span><span>50 sqm</span><span>Floor 5</span><span>Condo</span></div>
     <div class="fac"><b>Facilities</b><ul><li>Swimming Pool</li><li>Gym / Fitness</li><li>24hr Security</li><li>Parking</li></ul></div>
@@ -149,7 +196,7 @@
   </section>
 <script>
 (function () {
-  var B = {"inbox":"https://script.google.com/macros/s/AKfycbx-1CgoUNb-x9kceVBMl0k2OIKmaf5kGs93RK8lS2ZwML4jqj6hJQh8Qxu3jiPB_3wZ4Q/exec","slug":"2026-11-25-4a06c386a1","listings":["MB-0341","MB-0346"]};
+  var B = {"inbox":"https://script.google.com/macros/s/AKfycbx-1CgoUNb-x9kceVBMl0k2OIKmaf5kGs93RK8lS2ZwML4jqj6hJQh8Qxu3jiPB_3wZ4Q/exec","slug":"2026-11-25-4a06c386a1","listings":["MB-0341","MB-0346"],"rooms":[{"t":"Time home","loc":"Rama 9 Soi 64, Suan Luang, Bangkok","p":"img/1-1.jpg"},{"t":"Condo One Thonglor Station","loc":"Sukhumvit 40, ทองหล่อ","p":"img/2-1.jpg"}]};
   var KEY = 'mtb-viewing-' + B.slug;
   var form = document.getElementById('bform');
   var statusBox = document.getElementById('bstatus');
@@ -166,15 +213,30 @@
     return x.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' }) + ', ' + (h % 12 || 12) + ':' + m + (h < 12 ? ' AM' : ' PM');
   }
   function esc(s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+  function rooms(codes) {
+    return (codes || []).map(function (c) {
+      var i = B.listings.indexOf(c);
+      if (i < 0) return '';
+      var r = B.rooms[i];
+      return '<a class="brm" href="#p' + (i + 1) + '">' +
+        (r.p ? '<img src="' + esc(r.p) + '" alt="">' : '<span class="nop"></span>') +
+        '<span><b>' + esc(r.t) + '</b><small>' + esc(r.loc ? r.loc + ' · ' : '') + 'Ref ' + esc(c) + '</small><em>See photos &amp; details ›</em></span></a>';
+    }).join('');
+  }
   function render(answers) {
     var list = load();
     if (!list.length) { statusBox.innerHTML = ''; form.hidden = false; another.hidden = true; return; }
-    statusBox.innerHTML = list.map(function (r) {
+    statusBox.innerHTML = list.slice().sort(function (x, y) { return (x.date + x.time).localeCompare(y.date + y.time); }).map(function (r) {
       var a = answers[r.rid];
-      if (a && a.state === 'confirmed') return '<div class="bs ok">✅ <b>Viewing confirmed</b><br>' + esc(when(a.date, a.time)) + '</div>';
-      if (a && a.state === 'changed') return '<div class="bs ok">📅 <b>Viewing booked for ' + esc(when(a.date, a.time)) + '</b><br>Your agent changed it from ' + esc(when(r.date, r.time)) + '. Message them if that time doesn\'t suit you.</div>';
-      if (a && a.state === 'declined') return '<div class="bs no">Your agent can\'t make ' + esc(when(r.date, r.time)) + ' and will contact you about another time.</div>';
-      return '<div class="bs wait">⏳ <b>Request sent:</b> ' + esc(when(r.date, r.time)) + '<br>Waiting for your agent to confirm.</div>';
+      var codes = (a && a.codes) || r.l || [];
+      var head;
+      var cls = 'ok';
+      if (a && a.state === 'confirmed') head = '✅ <b>Viewing confirmed</b><br>' + esc(when(a.date, a.time));
+      else if (a && a.state === 'changed') head = '📅 <b>Viewing booked for ' + esc(when(a.date, a.time)) + '</b><br>Your agent changed it from ' + esc(when(r.date, r.time)) + '. Message them if that time doesn\'t suit you.';
+      else if (a && a.state === 'cancelled') { cls = 'no'; head = '❌ <b>Viewing cancelled</b> — ' + esc(when(a.date || r.date, a.time || r.time)) + '<br>This viewing won\'t go ahead. Message your agent if you\'d like another time.'; }
+      else if (a && a.state === 'declined') { cls = 'no'; head = 'Your agent can\'t make ' + esc(when(r.date, r.time)) + ' and will contact you about another time.'; }
+      else { cls = 'wait'; head = '⏳ <b>Request sent:</b> ' + esc(when(r.date, r.time)) + '<br>Waiting for your agent to confirm.'; }
+      return '<div class="bs ' + cls + '">' + head + rooms(codes) + '</div>';
     }).join('');
   }
   function check() {
@@ -216,7 +278,7 @@
       .then(function (r) { return r.json(); })
       .then(function (j) {
         if (!j.ok) throw new Error('rejected');
-        var list = load(); list.unshift({ rid: req.rid, date: f.date, time: f.time }); save(list);
+        var list = load(); list.unshift({ rid: req.rid, date: f.date, time: f.time, l: chosen }); save(list);
         form.reset(); form.date.min = today;
         form.hidden = true; another.hidden = false;
         render({});
@@ -310,6 +372,67 @@
   setInterval(function () { if (!document.hidden) send(); }, 20000);
   document.addEventListener('visibilitychange', function () { if (document.hidden) send(); else last = Date.now(); });
   window.addEventListener('pagehide', send);
+})();
+</script>
+<script>
+(function () {
+  var bar = document.getElementById('tools');
+  if (!bar) return;
+  var cards = Array.prototype.slice.call(document.querySelectorAll('article.card[data-i]'));
+  var rows = Array.prototype.slice.call(document.querySelectorAll('.compare tbody tr[data-i]'));
+  var box = cards.length ? cards[0].parentNode : null;
+  var anchor = cards.length ? cards[cards.length - 1].nextSibling : null;
+  var tbody = rows.length ? rows[0].parentNode : null;
+  function el(id) { return document.getElementById(id); }
+  function val(id) { var e = el(id); return e ? e.value : ''; }
+  function num(s) {
+    s = String(s || '').toLowerCase().replace(/[,\s฿]/g, '');
+    if (!s) return null;
+    var m = s.match(/^(\d+(?:\.\d+)?)(k|m|mb|million)?/);
+    if (!m) return null;
+    var n = parseFloat(m[1]);
+    if (m[2] === 'k') n *= 1000; else if (m[2]) n *= 1000000;
+    return n;
+  }
+  function d(e, k) { var v = e.getAttribute('data-' + k); return v === null ? null : +v; }
+  function kind() { return val('fkind') || 'rent'; }
+  function price(e) { var k = kind(); var p = d(e, k); return p === null ? d(e, k === 'rent' ? 'sale' : 'rent') : p; }
+  function apply() {
+    var sort = val('fsort'), lo = num(val('fmin')), hi = num(val('fmax')), beds = val('fbeds'), dist = val('fdist');
+    var pet = el('fpet') && el('fpet').checked;
+    var noGeo = 0;
+    function keep(e) {
+      var p = price(e);
+      if (lo !== null && (p === null || p < lo)) return false;
+      if (hi !== null && (p === null || p > hi)) return false;
+      if (beds !== '' && d(e, 'beds') !== +beds) return false;
+      if (pet && d(e, 'pet') !== 1) return false;
+      if (dist !== '') { var r = d(e, 'rail'); if (r === null) { return 'nogeo'; } if (r > +dist) return false; }
+      return true;
+    }
+    function key(e) {
+      if (sort === 'plo' || sort === 'phi') { var p = price(e); return p === null ? Infinity : (sort === 'phi' ? -p : p); }
+      if (sort === 'bts' || sort === 'rail') { var m = d(e, sort); return m === null ? Infinity : m; }
+      return d(e, 'i');
+    }
+    function order(list) { return list.slice().sort(function (a, b) { var x = key(a), y = key(b); return x === y ? d(a, 'i') - d(b, 'i') : x - y; }); }
+    var shown = 0;
+    order(cards).forEach(function (c) {
+      var k = keep(c);
+      if (k === 'nogeo') noGeo++;
+      c.hidden = k !== true;
+      if (k === true) shown++;
+      if (box) box.insertBefore(c, anchor);
+    });
+    order(rows).forEach(function (r) { r.hidden = keep(r) !== true; if (tbody) tbody.appendChild(r); });
+    var note = shown === cards.length ? '' : 'Showing ' + shown + ' of ' + cards.length + ' properties' + (noGeo ? ' (' + noGeo + ' hidden because their distance isn\'t confirmed yet — ask your agent)' : '') + '. <button type="button" id="freset">Show all</button>';
+    if ((sort === 'bts' || sort === 'rail') && cards.some(function (c) { return d(c, sort) === null && !c.hidden; })) note += (note ? ' ' : '') + 'Properties without a confirmed distance are listed last.';
+    el('fnote').innerHTML = note;
+    var r = el('freset');
+    if (r) r.onclick = function () { ['fmin', 'fmax', 'fbeds', 'fdist'].forEach(function (id) { if (el(id)) el(id).value = ''; }); if (el('fpet')) el('fpet').checked = false; apply(); };
+  }
+  ['fsort', 'fkind', 'fbeds', 'fdist', 'fpet'].forEach(function (id) { if (el(id)) el(id).addEventListener('change', apply); });
+  ['fmin', 'fmax'].forEach(function (id) { if (el(id)) el(id).addEventListener('input', apply); });
 })();
 </script>
 </body>
