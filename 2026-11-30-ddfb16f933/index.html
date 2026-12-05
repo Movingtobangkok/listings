@@ -81,6 +81,18 @@
   .brm em { font-style:normal; font-size:12px; font-weight:600; text-decoration:underline; }
   .bs.no .brm img { filter:grayscale(.6); }
   @media (prefers-color-scheme: dark) { .bs.wait { background:#3A3014; color:#F5E3A8; } .bs.no { background:#3D1D1A; color:#F6C9C3; } }
+  .stn { color:var(--muted); font-size:13.5px; margin-top:2px; }
+  .tools { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:12px 16px 10px; margin-bottom:16px; }
+  .trow { display:flex; gap:10px; flex-wrap:wrap; }
+  .tools label { flex:1 1 140px; min-width:0; display:block; font-size:12px; font-weight:700; color:var(--muted); margin-bottom:8px; }
+  .tools select, .tools input:not([type=checkbox]) { display:block; width:100%; margin-top:3px; font:inherit; font-size:16px; color:var(--ink); background:var(--bg); border:1px solid var(--line); border-radius:10px; padding:8px 10px; }
+  .tools .chk { display:flex; align-items:center; gap:6px; font-size:14px; color:var(--ink); }
+  .fmore summary { cursor:pointer; font-size:14px; font-weight:700; color:var(--brand); padding:2px 0 8px; }
+  .fmore[open] summary { padding-bottom:10px; }
+  .fnote { font-size:13px; color:var(--muted); }
+  .fnote:empty { display:none; }
+  .fnote button { border:0; background:none; padding:0; color:var(--brand); font:inherit; font-weight:700; text-decoration:underline; cursor:pointer; }
+  .card[hidden], .compare tr[hidden] { display:none; }
   footer { margin-top:28px; padding:16px; border-radius:16px; background:var(--card); border:1px solid var(--line); font-size:14px; color:var(--muted); }
   footer b { color:var(--ink); }
 </style>
@@ -92,52 +104,79 @@
     <h1>Shortlist for K.Yuri</h1>
     <div class="sub">8 properties · photos, prices and details</div>
   </header>
+  <section class="tools" id="tools">
+    <div class="trow">
+      <label>Sort by
+        <select id="fsort">
+          <option value="">Recommended</option>
+          <option value="plo">Price: low to high</option>
+          <option value="phi">Price: high to low</option>
+          <option value="bts">Nearest BTS</option><option value="rail">Nearest BTS / MRT</option>
+        </select>
+      </label>
+      
+    </div>
+    <details class="fmore">
+      <summary>Filter: budget, bedrooms, distance</summary>
+      <div class="trow">
+        <label>Min price<input id="fmin" inputmode="numeric" placeholder="Any, e.g. 20k" autocomplete="off"></label>
+        <label>Max price<input id="fmax" inputmode="numeric" placeholder="Any, e.g. 40k" autocomplete="off"></label>
+      </div>
+      <div class="trow">
+        
+        <label>Walk to BTS / MRT<select id="fdist"><option value="">Any distance</option><option value="500">Within 500 m</option><option value="1000">Within 1 km</option><option value="2000">Within 2 km</option></select></label>
+      </div>
+      
+    </details>
+    <div class="fnote" id="fnote" aria-live="polite"></div>
+  </section>
   <section class="compare">
     <h2 class="ch">Compare at a glance</h2>
     <div class="tscroll"><table>
       <thead><tr><th>Property</th><th>Price (THB)</th><th>Details</th></tr></thead>
-      <tbody><tr onclick="location.hash='p1'">
+      <tbody><tr onclick="location.hash='p1'" data-i="0" data-rent="55000" data-beds="2">
       <td><a href="#p1"><span class="num">1</span>Beverly Hills Mansion</a><div class="tloc">Phra Khanong Nuea, Bangkok</div></td>
       <td class="tp">55,000<small> /mo</small></td>
       <td class="td">2 bed<br>2 bath<br>140 sqm<br>Floor 6</td>
-    </tr><tr onclick="location.hash='p2'">
+    </tr><tr onclick="location.hash='p2'" data-i="1" data-rent="47000" data-beds="2">
       <td><a href="#p2"><span class="num">2</span>Up Ekkamai</a><div class="tloc">Ekkamai, Bangkok</div></td>
       <td class="tp">47,000<small> /mo</small></td>
       <td class="td">2 bed<br>2 bath<br>71 sqm<br>Floor 21</td>
-    </tr><tr onclick="location.hash='p3'">
+    </tr><tr onclick="location.hash='p3'" data-i="2" data-rent="59000" data-beds="2">
       <td><a href="#p3"><span class="num">3</span>Condominium Villa Sikhara at Thonglor 25</a><div class="tloc">Thonglor 25</div></td>
       <td class="tp">59,000<small> /mo</small></td>
       <td class="td">2 bed<br>2 bath<br>122 sqm<br>Floor 5</td>
-    </tr><tr onclick="location.hash='p4'">
+    </tr><tr onclick="location.hash='p4'" data-i="3" data-rent="44000" data-beds="2">
       <td><a href="#p4"><span class="num">4</span>DLV Thonglor 20</a><div class="tloc">Thonglor or Ekamai, Em District</div></td>
       <td class="tp">44,000<small> /mo</small></td>
       <td class="td">2 bed<br>2 bath<br>83 sqm</td>
-    </tr><tr onclick="location.hash='p5'">
+    </tr><tr onclick="location.hash='p5'" data-i="4" data-rent="50000" data-beds="2">
       <td><a href="#p5"><span class="num">5</span>Thonglor Tower</a><div class="tloc">Thonglor 18</div></td>
       <td class="tp">50,000<small> /mo</small></td>
       <td class="td">2 bed<br>2 bath<br>93 sqm<br>Floor 17</td>
-    </tr><tr onclick="location.hash='p6'">
-      <td><a href="#p6"><span class="num">6</span>Bright Sukhumvit 24</a><div class="tloc">Sukhumvit 24, Phrom Phong, Emporium, EmQuartier, Emsphere</div></td>
+    </tr><tr onclick="location.hash='p6'" data-i="5" data-rent="55000" data-beds="2" data-bts="823" data-rail="690">
+      <td><a href="#p6"><span class="num">6</span>Bright Sukhumvit 24</a><div class="tloc">Sukhumvit 24, Phrom Phong, Emporium, EmQuartier, Emsphere</div><div class="tloc">🚆 Phrom Phong · 820 m</div></td>
       <td class="tp">55,000<small> /mo</small></td>
       <td class="td">2 bed<br>2 bath<br>90 sqm</td>
-    </tr><tr onclick="location.hash='p7'">
-      <td><a href="#p7"><span class="num">7</span>Baan Suanpetch</a><div class="tloc">Sukhumvit</div></td>
+    </tr><tr onclick="location.hash='p7'" data-i="6" data-rent="60000" data-beds="2" data-bts="238" data-rail="238">
+      <td><a href="#p7"><span class="num">7</span>Baan Suanpetch</a><div class="tloc">Sukhumvit</div><div class="tloc">🚆 Phrom Phong · 240 m</div></td>
       <td class="tp">60,000<small> /mo</small></td>
       <td class="td">2 bed<br>3 bath<br>132 sqm<br>Floor 22</td>
-    </tr><tr onclick="location.hash='p8'">
-      <td><a href="#p8"><span class="num">8</span>Baan Suanpetch</a><div class="tloc">Sukhumvit</div></td>
+    </tr><tr onclick="location.hash='p8'" data-i="7" data-rent="60000" data-beds="2" data-bts="238" data-rail="238">
+      <td><a href="#p8"><span class="num">8</span>Baan Suanpetch</a><div class="tloc">Sukhumvit</div><div class="tloc">🚆 Phrom Phong · 240 m</div></td>
       <td class="tp">60,000<small> /mo</small></td>
       <td class="td">2 bed<br>3 bath<br>135 sqm</td>
     </tr></tbody>
     </table></div>
     <div class="count">Tap a property to see its photos ↓</div>
   </section>
-  <article class="card" id="p1">
+  <article class="card" id="p1" data-i="0" data-rent="55000" data-beds="2">
   <div class="gallery" data-count="15"><img src="img/1-1.jpg" alt="Beverly Hills Mansion photo 1" loading="eager"><img src="img/1-2.jpg" alt="Beverly Hills Mansion photo 2" loading="lazy"><img src="img/1-3.jpg" alt="Beverly Hills Mansion photo 3" loading="lazy"><img src="img/1-4.jpg" alt="Beverly Hills Mansion photo 4" loading="lazy"><img src="img/1-5.jpg" alt="Beverly Hills Mansion photo 5" loading="lazy"><img src="img/1-6.jpg" alt="Beverly Hills Mansion photo 6" loading="lazy"><img src="img/1-7.jpg" alt="Beverly Hills Mansion photo 7" loading="lazy"><img src="img/1-8.jpg" alt="Beverly Hills Mansion photo 8" loading="lazy"><img src="img/1-9.jpg" alt="Beverly Hills Mansion photo 9" loading="lazy"><img src="img/1-10.jpg" alt="Beverly Hills Mansion photo 10" loading="lazy"><img src="img/1-11.jpg" alt="Beverly Hills Mansion photo 11" loading="lazy"><img src="img/1-12.jpg" alt="Beverly Hills Mansion photo 12" loading="lazy"><img src="img/1-13.jpg" alt="Beverly Hills Mansion photo 13" loading="lazy"><img src="img/1-14.jpg" alt="Beverly Hills Mansion photo 14" loading="lazy"><img src="img/1-15.jpg" alt="Beverly Hills Mansion photo 15" loading="lazy"></div><div class="count">15 photos · swipe →</div>
   <div class="body">
     <div class="ref">Ref MB-0265 · Available now</div>
     <h2><span class="num">1</span>Beverly Hills Mansion</h2>
     <div class="loc">📍 Phra Khanong Nuea, Bangkok</div>
+    
     <div class="prices"><span class="price">55,000 <small>THB / month</small></span></div>
     <div class="facts"><span>2 bed</span><span>2 bath</span><span>140 sqm</span><span>Floor 6</span><span>Condo</span></div>
     
@@ -145,12 +184,13 @@
     <div class="ask"><a class="btn line" href="https://line.me/ti/p/~jadasjinz">LINE</a><a class="btn wa" href="https://wa.me/66841639896?text=Hi%20AG.Jinjin%2C%20I'm%20interested%20in%20Beverly%20Hills%20Mansion%20(MB-0265)">WhatsApp</a><a class="btn call" href="tel:66841639896">Call</a></div>
   </div>
 </article>
-  <article class="card" id="p2">
+  <article class="card" id="p2" data-i="1" data-rent="47000" data-beds="2">
   <div class="gallery" data-count="15"><img src="img/2-1.jpg" alt="Up Ekkamai photo 1" loading="lazy"><img src="img/2-2.jpg" alt="Up Ekkamai photo 2" loading="lazy"><img src="img/2-3.jpg" alt="Up Ekkamai photo 3" loading="lazy"><img src="img/2-4.jpg" alt="Up Ekkamai photo 4" loading="lazy"><img src="img/2-5.jpg" alt="Up Ekkamai photo 5" loading="lazy"><img src="img/2-6.jpg" alt="Up Ekkamai photo 6" loading="lazy"><img src="img/2-7.jpg" alt="Up Ekkamai photo 7" loading="lazy"><img src="img/2-8.jpg" alt="Up Ekkamai photo 8" loading="lazy"><img src="img/2-9.jpg" alt="Up Ekkamai photo 9" loading="lazy"><img src="img/2-10.jpg" alt="Up Ekkamai photo 10" loading="lazy"><img src="img/2-11.jpg" alt="Up Ekkamai photo 11" loading="lazy"><img src="img/2-12.jpg" alt="Up Ekkamai photo 12" loading="lazy"><img src="img/2-13.jpg" alt="Up Ekkamai photo 13" loading="lazy"><img src="img/2-14.jpg" alt="Up Ekkamai photo 14" loading="lazy"><img src="img/2-15.jpg" alt="Up Ekkamai photo 15" loading="lazy"></div><div class="count">15 photos · swipe →</div>
   <div class="body">
     <div class="ref">Ref MB-0292 · Available now</div>
     <h2><span class="num">2</span>Up Ekkamai</h2>
     <div class="loc">📍 Ekkamai, Bangkok</div>
+    
     <div class="prices"><span class="price">47,000 <small>THB / month</small></span></div>
     <div class="facts"><span>2 bed</span><span>2 bath</span><span>71 sqm</span><span>Floor 21</span><span>Apartment</span></div>
     
@@ -158,12 +198,13 @@
     <div class="ask"><a class="btn line" href="https://line.me/ti/p/~jadasjinz">LINE</a><a class="btn wa" href="https://wa.me/66841639896?text=Hi%20AG.Jinjin%2C%20I'm%20interested%20in%20Up%20Ekkamai%20(MB-0292)">WhatsApp</a><a class="btn call" href="tel:66841639896">Call</a></div>
   </div>
 </article>
-  <article class="card" id="p3">
+  <article class="card" id="p3" data-i="2" data-rent="59000" data-beds="2">
   <div class="gallery" data-count="5"><img src="img/3-1.jpg" alt="Condominium Villa Sikhara at Thonglor 25 photo 1" loading="lazy"><img src="img/3-2.jpg" alt="Condominium Villa Sikhara at Thonglor 25 photo 2" loading="lazy"><img src="img/3-3.jpg" alt="Condominium Villa Sikhara at Thonglor 25 photo 3" loading="lazy"><img src="img/3-4.jpg" alt="Condominium Villa Sikhara at Thonglor 25 photo 4" loading="lazy"><img src="img/3-5.jpg" alt="Condominium Villa Sikhara at Thonglor 25 photo 5" loading="lazy"></div><div class="count">5 photos · swipe →</div>
   <div class="body">
     <div class="ref">Ref MB-0317 · Available now</div>
     <h2><span class="num">3</span>Condominium Villa Sikhara at Thonglor 25</h2>
     <div class="loc">📍 Thonglor 25</div>
+    
     <div class="prices"><span class="price">59,000 <small>THB / month</small></span></div>
     <div class="facts"><span>2 bed</span><span>2 bath</span><span>122 sqm</span><span>Floor 5</span><span>Condo</span></div>
     <div class="fac"><b>Facilities</b><ul><li>Swimming Pool</li><li>Gym / Fitness</li><li>Parking</li></ul></div>
@@ -171,12 +212,13 @@
     <div class="ask"><a class="btn line" href="https://line.me/ti/p/~jadasjinz">LINE</a><a class="btn wa" href="https://wa.me/66841639896?text=Hi%20AG.Jinjin%2C%20I'm%20interested%20in%20Condominium%20Villa%20Sikhara%20at%20Thonglor%2025%20(MB-0317)">WhatsApp</a><a class="btn call" href="tel:66841639896">Call</a></div>
   </div>
 </article>
-  <article class="card" id="p4">
+  <article class="card" id="p4" data-i="3" data-rent="44000" data-beds="2">
   <div class="gallery" data-count="5"><img src="img/4-1.jpg" alt="DLV Thonglor 20 photo 1" loading="lazy"><img src="img/4-2.jpg" alt="DLV Thonglor 20 photo 2" loading="lazy"><img src="img/4-3.jpg" alt="DLV Thonglor 20 photo 3" loading="lazy"><img src="img/4-4.jpg" alt="DLV Thonglor 20 photo 4" loading="lazy"><img src="img/4-5.jpg" alt="DLV Thonglor 20 photo 5" loading="lazy"></div><div class="count">5 photos · swipe →</div>
   <div class="body">
     <div class="ref">Ref MB-0330 · Currently rented — ask for similar units</div>
     <h2><span class="num">4</span>DLV Thonglor 20</h2>
     <div class="loc">📍 Thonglor or Ekamai, Em District</div>
+    
     <div class="prices"><span class="price">44,000 <small>THB / month</small></span></div>
     <div class="facts"><span>2 bed</span><span>2 bath</span><span>83 sqm</span><span>Apartment</span></div>
     <div class="fac"><b>Facilities</b><ul><li>Swimming Pool</li><li>Gym / Fitness</li><li>Sauna</li></ul></div>
@@ -184,12 +226,13 @@
     <div class="ask"><a class="btn line" href="https://line.me/ti/p/~jadasjinz">LINE</a><a class="btn wa" href="https://wa.me/66841639896?text=Hi%20AG.Jinjin%2C%20I'm%20interested%20in%20DLV%20Thonglor%2020%20(MB-0330)">WhatsApp</a><a class="btn call" href="tel:66841639896">Call</a></div>
   </div>
 </article>
-  <article class="card" id="p5">
+  <article class="card" id="p5" data-i="4" data-rent="50000" data-beds="2">
   <div class="gallery" data-count="15"><img src="img/5-1.jpg" alt="Thonglor Tower photo 1" loading="lazy"><img src="img/5-2.jpg" alt="Thonglor Tower photo 2" loading="lazy"><img src="img/5-3.jpg" alt="Thonglor Tower photo 3" loading="lazy"><img src="img/5-4.jpg" alt="Thonglor Tower photo 4" loading="lazy"><img src="img/5-5.jpg" alt="Thonglor Tower photo 5" loading="lazy"><img src="img/5-6.jpg" alt="Thonglor Tower photo 6" loading="lazy"><img src="img/5-7.jpg" alt="Thonglor Tower photo 7" loading="lazy"><img src="img/5-8.jpg" alt="Thonglor Tower photo 8" loading="lazy"><img src="img/5-9.jpg" alt="Thonglor Tower photo 9" loading="lazy"><img src="img/5-10.jpg" alt="Thonglor Tower photo 10" loading="lazy"><img src="img/5-11.jpg" alt="Thonglor Tower photo 11" loading="lazy"><img src="img/5-12.jpg" alt="Thonglor Tower photo 12" loading="lazy"><img src="img/5-13.jpg" alt="Thonglor Tower photo 13" loading="lazy"><img src="img/5-14.jpg" alt="Thonglor Tower photo 14" loading="lazy"><img src="img/5-15.jpg" alt="Thonglor Tower photo 15" loading="lazy"></div><div class="count">15 photos · swipe →</div>
   <div class="body">
     <div class="ref">Ref MB-0348 · Available now</div>
     <h2><span class="num">5</span>Thonglor Tower</h2>
     <div class="loc">📍 Thonglor 18</div>
+    
     <div class="prices"><span class="price">50,000 <small>THB / month</small></span></div>
     <div class="facts"><span>2 bed</span><span>2 bath</span><span>93 sqm</span><span>Floor 17</span><span>Condo</span></div>
     <div class="fac"><b>Facilities</b><ul><li>Swimming Pool</li><li>Gym / Fitness</li><li>CCTV</li><li>Parking</li></ul></div>
@@ -197,12 +240,13 @@
     <div class="ask"><a class="btn line" href="https://line.me/ti/p/~jadasjinz">LINE</a><a class="btn wa" href="https://wa.me/66841639896?text=Hi%20AG.Jinjin%2C%20I'm%20interested%20in%20Thonglor%20Tower%20(MB-0348)">WhatsApp</a><a class="btn call" href="tel:66841639896">Call</a></div>
   </div>
 </article>
-  <article class="card" id="p6">
+  <article class="card" id="p6" data-i="5" data-rent="55000" data-beds="2" data-bts="823" data-rail="690">
   <div class="gallery" data-count="10"><img src="img/6-1.jpg" alt="Bright Sukhumvit 24 photo 1" loading="lazy"><img src="img/6-2.jpg" alt="Bright Sukhumvit 24 photo 2" loading="lazy"><img src="img/6-3.jpg" alt="Bright Sukhumvit 24 photo 3" loading="lazy"><img src="img/6-4.jpg" alt="Bright Sukhumvit 24 photo 4" loading="lazy"><img src="img/6-5.jpg" alt="Bright Sukhumvit 24 photo 5" loading="lazy"><img src="img/6-6.jpg" alt="Bright Sukhumvit 24 photo 6" loading="lazy"><img src="img/6-7.jpg" alt="Bright Sukhumvit 24 photo 7" loading="lazy"><img src="img/6-8.jpg" alt="Bright Sukhumvit 24 photo 8" loading="lazy"><img src="img/6-9.jpg" alt="Bright Sukhumvit 24 photo 9" loading="lazy"><img src="img/6-10.jpg" alt="Bright Sukhumvit 24 photo 10" loading="lazy"></div><div class="count">10 photos · swipe →</div>
   <div class="body">
     <div class="ref">Ref MB-0354 · Available now</div>
     <h2><span class="num">6</span>Bright Sukhumvit 24</h2>
     <div class="loc">📍 Sukhumvit 24, Phrom Phong, Emporium, EmQuartier, Emsphere</div>
+    <div class="stn">🚆 BTS Phrom Phong · 820 m &nbsp;|&nbsp; MRT Queen Sirikit National Convention Centre · 690 m</div>
     <div class="prices"><span class="price">55,000 <small>THB / month</small></span></div>
     <div class="facts"><span>2 bed</span><span>2 bath</span><span>90 sqm</span><span>Condo</span></div>
     
@@ -210,12 +254,13 @@
     <div class="ask"><a class="btn line" href="https://line.me/ti/p/~jadasjinz">LINE</a><a class="btn wa" href="https://wa.me/66841639896?text=Hi%20AG.Jinjin%2C%20I'm%20interested%20in%20Bright%20Sukhumvit%2024%20(MB-0354)">WhatsApp</a><a class="btn call" href="tel:66841639896">Call</a></div>
   </div>
 </article>
-  <article class="card" id="p7">
+  <article class="card" id="p7" data-i="6" data-rent="60000" data-beds="2" data-bts="238" data-rail="238">
   <div class="gallery" data-count="15"><img src="img/7-1.jpg" alt="Baan Suanpetch photo 1" loading="lazy"><img src="img/7-2.jpg" alt="Baan Suanpetch photo 2" loading="lazy"><img src="img/7-3.jpg" alt="Baan Suanpetch photo 3" loading="lazy"><img src="img/7-4.jpg" alt="Baan Suanpetch photo 4" loading="lazy"><img src="img/7-5.jpg" alt="Baan Suanpetch photo 5" loading="lazy"><img src="img/7-6.jpg" alt="Baan Suanpetch photo 6" loading="lazy"><img src="img/7-7.jpg" alt="Baan Suanpetch photo 7" loading="lazy"><img src="img/7-8.jpg" alt="Baan Suanpetch photo 8" loading="lazy"><img src="img/7-9.jpg" alt="Baan Suanpetch photo 9" loading="lazy"><img src="img/7-10.jpg" alt="Baan Suanpetch photo 10" loading="lazy"><img src="img/7-11.jpg" alt="Baan Suanpetch photo 11" loading="lazy"><img src="img/7-12.jpg" alt="Baan Suanpetch photo 12" loading="lazy"><img src="img/7-13.jpg" alt="Baan Suanpetch photo 13" loading="lazy"><img src="img/7-14.jpg" alt="Baan Suanpetch photo 14" loading="lazy"><img src="img/7-15.jpg" alt="Baan Suanpetch photo 15" loading="lazy"></div><div class="count">15 photos · swipe →</div>
   <div class="body">
     <div class="ref">Ref MB-0370 · Available now</div>
     <h2><span class="num">7</span>Baan Suanpetch</h2>
     <div class="loc">📍 Sukhumvit</div>
+    <div class="stn">🚆 BTS Phrom Phong · 240 m</div>
     <div class="prices"><span class="price">60,000 <small>THB / month</small></span></div>
     <div class="facts"><span>2 bed</span><span>3 bath</span><span>132 sqm</span><span>Floor 22</span><span>Condo</span></div>
     
@@ -223,12 +268,13 @@
     <div class="ask"><a class="btn line" href="https://line.me/ti/p/~jadasjinz">LINE</a><a class="btn wa" href="https://wa.me/66841639896?text=Hi%20AG.Jinjin%2C%20I'm%20interested%20in%20Baan%20Suanpetch%20(MB-0370)">WhatsApp</a><a class="btn call" href="tel:66841639896">Call</a></div>
   </div>
 </article>
-  <article class="card" id="p8">
+  <article class="card" id="p8" data-i="7" data-rent="60000" data-beds="2" data-bts="238" data-rail="238">
   <div class="gallery" data-count="15"><img src="img/8-1.jpg" alt="Baan Suanpetch photo 1" loading="lazy"><img src="img/8-2.jpg" alt="Baan Suanpetch photo 2" loading="lazy"><img src="img/8-3.jpg" alt="Baan Suanpetch photo 3" loading="lazy"><img src="img/8-4.jpg" alt="Baan Suanpetch photo 4" loading="lazy"><img src="img/8-5.jpg" alt="Baan Suanpetch photo 5" loading="lazy"><img src="img/8-6.jpg" alt="Baan Suanpetch photo 6" loading="lazy"><img src="img/8-7.jpg" alt="Baan Suanpetch photo 7" loading="lazy"><img src="img/8-8.jpg" alt="Baan Suanpetch photo 8" loading="lazy"><img src="img/8-9.jpg" alt="Baan Suanpetch photo 9" loading="lazy"><img src="img/8-10.jpg" alt="Baan Suanpetch photo 10" loading="lazy"><img src="img/8-11.jpg" alt="Baan Suanpetch photo 11" loading="lazy"><img src="img/8-12.jpg" alt="Baan Suanpetch photo 12" loading="lazy"><img src="img/8-13.jpg" alt="Baan Suanpetch photo 13" loading="lazy"><img src="img/8-14.jpg" alt="Baan Suanpetch photo 14" loading="lazy"><img src="img/8-15.jpg" alt="Baan Suanpetch photo 15" loading="lazy"></div><div class="count">15 photos · swipe →</div>
   <div class="body">
     <div class="ref">Ref MB-0371 · Available now</div>
     <h2><span class="num">8</span>Baan Suanpetch</h2>
     <div class="loc">📍 Sukhumvit</div>
+    <div class="stn">🚆 BTS Phrom Phong · 240 m</div>
     <div class="prices"><span class="price">60,000 <small>THB / month</small></span></div>
     <div class="facts"><span>2 bed</span><span>3 bath</span><span>135 sqm</span><span>Condo</span></div>
     
@@ -434,6 +480,67 @@
   setInterval(function () { if (!document.hidden) send(); }, 20000);
   document.addEventListener('visibilitychange', function () { if (document.hidden) send(); else last = Date.now(); });
   window.addEventListener('pagehide', send);
+})();
+</script>
+<script>
+(function () {
+  var bar = document.getElementById('tools');
+  if (!bar) return;
+  var cards = Array.prototype.slice.call(document.querySelectorAll('article.card[data-i]'));
+  var rows = Array.prototype.slice.call(document.querySelectorAll('.compare tbody tr[data-i]'));
+  var box = cards.length ? cards[0].parentNode : null;
+  var anchor = cards.length ? cards[cards.length - 1].nextSibling : null;
+  var tbody = rows.length ? rows[0].parentNode : null;
+  function el(id) { return document.getElementById(id); }
+  function val(id) { var e = el(id); return e ? e.value : ''; }
+  function num(s) {
+    s = String(s || '').toLowerCase().replace(/[,\s฿]/g, '');
+    if (!s) return null;
+    var m = s.match(/^(\d+(?:\.\d+)?)(k|m|mb|million)?/);
+    if (!m) return null;
+    var n = parseFloat(m[1]);
+    if (m[2] === 'k') n *= 1000; else if (m[2]) n *= 1000000;
+    return n;
+  }
+  function d(e, k) { var v = e.getAttribute('data-' + k); return v === null ? null : +v; }
+  function kind() { return val('fkind') || 'rent'; }
+  function price(e) { var k = kind(); var p = d(e, k); return p === null ? d(e, k === 'rent' ? 'sale' : 'rent') : p; }
+  function apply() {
+    var sort = val('fsort'), lo = num(val('fmin')), hi = num(val('fmax')), beds = val('fbeds'), dist = val('fdist');
+    var pet = el('fpet') && el('fpet').checked;
+    var noGeo = 0;
+    function keep(e) {
+      var p = price(e);
+      if (lo !== null && (p === null || p < lo)) return false;
+      if (hi !== null && (p === null || p > hi)) return false;
+      if (beds !== '' && d(e, 'beds') !== +beds) return false;
+      if (pet && d(e, 'pet') !== 1) return false;
+      if (dist !== '') { var r = d(e, 'rail'); if (r === null) { return 'nogeo'; } if (r > +dist) return false; }
+      return true;
+    }
+    function key(e) {
+      if (sort === 'plo' || sort === 'phi') { var p = price(e); return p === null ? Infinity : (sort === 'phi' ? -p : p); }
+      if (sort === 'bts' || sort === 'rail') { var m = d(e, sort); return m === null ? Infinity : m; }
+      return d(e, 'i');
+    }
+    function order(list) { return list.slice().sort(function (a, b) { var x = key(a), y = key(b); return x === y ? d(a, 'i') - d(b, 'i') : x - y; }); }
+    var shown = 0;
+    order(cards).forEach(function (c) {
+      var k = keep(c);
+      if (k === 'nogeo') noGeo++;
+      c.hidden = k !== true;
+      if (k === true) shown++;
+      if (box) box.insertBefore(c, anchor);
+    });
+    order(rows).forEach(function (r) { r.hidden = keep(r) !== true; if (tbody) tbody.appendChild(r); });
+    var note = shown === cards.length ? '' : 'Showing ' + shown + ' of ' + cards.length + ' properties' + (noGeo ? ' (' + noGeo + ' hidden because their distance isn\'t confirmed yet — ask your agent)' : '') + '. <button type="button" id="freset">Show all</button>';
+    if ((sort === 'bts' || sort === 'rail') && cards.some(function (c) { return d(c, sort) === null && !c.hidden; })) note += (note ? ' ' : '') + 'Properties without a confirmed distance are listed last.';
+    el('fnote').innerHTML = note;
+    var r = el('freset');
+    if (r) r.onclick = function () { ['fmin', 'fmax', 'fbeds', 'fdist'].forEach(function (id) { if (el(id)) el(id).value = ''; }); if (el('fpet')) el('fpet').checked = false; apply(); };
+  }
+  ['fsort', 'fkind', 'fbeds', 'fdist', 'fpet'].forEach(function (id) { if (el(id)) el(id).addEventListener('change', apply); });
+  ['fmin', 'fmax'].forEach(function (id) { if (el(id)) el(id).addEventListener('input', apply); });
 })();
 </script>
 </body>
