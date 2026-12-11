@@ -1,0 +1,1 @@
+{"requests":{"412033a6-7950-482c-b857-3dd8a9170504":{"state":"confirmed","date":"2026-12-12","time":"13:00","asked":{"date":"2026-12-12","time":"13:00"},"codes":["MB-0459","MB-0458","MB-0276"],"slots":[{"code":"MB-0459","time":"13:00"},{"code":"MB-0458","time":"14:00"},{"code":"MB-0276","time":"14:30"}],"skipped":["MB-0456","MB-0323"]}}}
